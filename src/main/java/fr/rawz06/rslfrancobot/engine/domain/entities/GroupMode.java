@@ -9,6 +9,7 @@ public enum GroupMode {
     RSL,
     S8,
     S9,
+    S10,
     ALLSANITY,
     SALAD_ENEMY,
     SALAD,

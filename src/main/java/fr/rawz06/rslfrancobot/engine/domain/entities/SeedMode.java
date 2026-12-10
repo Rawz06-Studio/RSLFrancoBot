@@ -10,6 +10,7 @@ public enum SeedMode {
     BEGINNER,
     S8,
     S9,
+    S10,
     ALLSANITY_ER_DECOUPLED,
     ALLSANITY_ER,
     ALLSANITY_ER_NOOW,

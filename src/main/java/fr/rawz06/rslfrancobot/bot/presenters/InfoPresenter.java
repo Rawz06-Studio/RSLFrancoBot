@@ -43,6 +43,7 @@ public class InfoPresenter {
         sb.append("__Classic Versions__\n");
         sb.append("- S8: `").append(versions.getOrDefault(GroupMode.S8, "N/A")).append("`\n");
         sb.append("- S9: `").append(versions.getOrDefault(GroupMode.S9, "N/A")).append("`\n");
+        sb.append("- S10: `").append(versions.getOrDefault(GroupMode.S10, "N/A")).append("`\n");
         sb.append("- ToT: `").append(versions.getOrDefault(GroupMode.TOT, "N/A")).append("`\n");
         sb.append("- Mixed Pool: `").append(versions.getOrDefault(GroupMode.MIXED, "N/A")).append("`\n");
         sb.append("- Franco: `").append(versions.getOrDefault(GroupMode.FRANCO, "N/A")).append("`\n\n");

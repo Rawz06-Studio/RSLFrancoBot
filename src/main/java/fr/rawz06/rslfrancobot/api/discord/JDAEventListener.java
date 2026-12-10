@@ -114,6 +114,7 @@ public class JDAEventListener extends ListenerAdapter {
                 case "seed_rot" -> standardSeedButtonHandler.handle(interaction, SeedMode.ROT, "RoT");
                 case "seed_s8" -> standardSeedButtonHandler.handle(interaction, SeedMode.S8, "S8");
                 case "seed_s9" -> standardSeedButtonHandler.handle(interaction, SeedMode.S9, "S9");
+                case "seed_s10" -> standardSeedButtonHandler.handle(interaction, SeedMode.S10, "S10");
                 case "seed_tot" -> standardSeedButtonHandler.handle(interaction, SeedMode.TOT, "ToT");
                 case "seed_mixed" -> standardSeedButtonHandler.handle(interaction, SeedMode.MIXED, "Mixed Pool S5");
                 case "seed_allsanity_er_decoupled" -> standardSeedButtonHandler.handle(interaction, SeedMode.ALLSANITY_ER_DECOUPLED, "Allsanity + ER decoupled");

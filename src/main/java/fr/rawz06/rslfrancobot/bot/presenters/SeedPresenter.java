@@ -39,12 +39,17 @@ public class SeedPresenter {
                 new DiscordButton("S8", "seed_s8", DiscordButton.Style.SECONDARY),
                 new DiscordButton("S9", "seed_s9", DiscordButton.Style.SECONDARY),
                 new DiscordButton("S10", "seed_s10", DiscordButton.Style.SUCCESS),
-                new DiscordButton("ToT", "seed_tot", DiscordButton.Style.SECONDARY),
-                new DiscordButton("Mixed Pool S5", "seed_mixed", DiscordButton.Style.SECONDARY)
+                new DiscordButton("ToT", "seed_tot", DiscordButton.Style.SECONDARY)
         ));
         message.addButtonRow(classicRow);
 
-        // Second row: RSL modes
+        // Second row: other classic modes (Discord allows at most 5 buttons per row)
+        List<DiscordButton> otherRow = new ArrayList<>(List.of(
+                new DiscordButton("Mixed Pool S5", "seed_mixed", DiscordButton.Style.SECONDARY)
+        ));
+        message.addButtonRow(otherRow);
+
+        // Third row: RSL modes
         List<DiscordButton> rslRow = new ArrayList<>(List.of(
             new DiscordButton("Main (RSL)", "seed_rsl", DiscordButton.Style.PRIMARY),
             new DiscordButton("PoT (RSL)", "seed_pot", DiscordButton.Style.SECONDARY, true),

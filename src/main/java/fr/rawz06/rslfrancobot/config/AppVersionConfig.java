@@ -12,6 +12,7 @@ public class AppVersionConfig {
     private String rsl_s8;
     private String s8;
     private String s9;
+    private String s10;
     private String franco;
     private String tot;
     private String mixed;

@@ -11,6 +11,7 @@ import fr.rawz06.rslfrancobot.engine.usecases.rsl.GenerateRSLSeedUseCase;
 import fr.rawz06.rslfrancobot.engine.usecases.mixed.GenerateMixedSeedUseCase;
 import fr.rawz06.rslfrancobot.engine.usecases.s8.GenerateS8SeedUseCase;
 import fr.rawz06.rslfrancobot.engine.usecases.s9.GenerateS9SeedUseCase;
+import fr.rawz06.rslfrancobot.engine.usecases.s10.GenerateS10SeedUseCase;
 import fr.rawz06.rslfrancobot.engine.usecases.salad.GenerateSaladSeedUseCase;
 import fr.rawz06.rslfrancobot.engine.usecases.tot.GenerateTotSeedUseCase;
 import lombok.RequiredArgsConstructor;
@@ -31,6 +32,7 @@ public class SeedService {
     private final GenerateRSLSeedUseCase generateRSLSeedUseCase;
     private final GenerateS8SeedUseCase generateS8SeedUseCase;
     private final GenerateS9SeedUseCase generateS9SeedUseCase;
+    private final GenerateS10SeedUseCase generateS10SeedUseCase;
     private final GenerateAllsanitySeedUseCase generateAllsanitySeedUseCase;
     private final GenerateSaladSeedUseCase generateSaladSeedUseCase;
     private final PresetRepository presetRepository;
@@ -49,13 +51,14 @@ public class SeedService {
                 case RSL, POT, BEGINNER, ROT -> generateRSLSeedUseCase.execute(request);
                 case S8 -> generateS8SeedUseCase.execute(request);
                 case S9 -> generateS9SeedUseCase.execute(request);
+                case S10 -> generateS10SeedUseCase.execute(request);
                 case ALLSANITY_ER_DECOUPLED, ALLSANITY_ER, ALLSANITY_ONLY, ALLSANITY_ER_NOOW -> generateAllsanitySeedUseCase.execute(request);
                 case SALAD_NATURE, SALAD_ENEMY, SALAD_RUPEES, SALAD_DUNGEONS, SALAD_SONGS, SALAD_MIX, SALAD_ALL -> generateSaladSeedUseCase.execute(request);
                 case TOT -> generateTotSeedUseCase.execute(request);
                 case MIXED -> generateMixedSeedUseCase.execute(request);
             };
         } catch (GenerateFrancoSeedUseCase.GenerationException | GenerateRSLSeedUseCase.GenerationException |
-                 GenerateS8SeedUseCase.GenerationException | GenerateS9SeedUseCase.GenerationException |
+                 GenerateS8SeedUseCase.GenerationException | GenerateS9SeedUseCase.GenerationException | GenerateS10SeedUseCase.GenerationException |
                  GenerateAllsanitySeedUseCase.GenerationException | GenerateSaladSeedUseCase.GenerationException |
                  GenerateTotSeedUseCase.GenerationException | GenerateMixedSeedUseCase.GenerationException e) {
             throw new SeedGenerationException(e.getMessage(), e);

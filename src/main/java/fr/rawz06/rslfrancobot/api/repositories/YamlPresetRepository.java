@@ -37,6 +37,7 @@ public class YamlPresetRepository implements PresetRepository {
             loadBeginnerPreset();
             loadS8Preset();
             loadS9Preset();
+            loadS10Preset();
             loadAllsanityPreset();
             loadSaladPreset();
             loadTotPreset();
@@ -121,6 +122,17 @@ public class YamlPresetRepository implements PresetRepository {
             presets.put("s9", s9Preset);
         } catch (Exception e) {
             logger.error("Error loading S9 preset", e);
+        }
+    }
+
+    private void loadS10Preset() {
+        // For S10: fixed settings from s10.json, no user options
+        try {
+            Map<String, Object> baseSettings = loadJsonFile("data/s10.json");
+            Preset s10Preset = new Preset("s10", baseSettings, List.of());
+            presets.put("s10", s10Preset);
+        } catch (Exception e) {
+            logger.error("Error loading S10 preset", e);
         }
     }
 

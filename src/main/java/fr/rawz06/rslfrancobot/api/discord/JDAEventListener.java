@@ -14,6 +14,7 @@ import fr.rawz06.rslfrancobot.bot.handlers.salad.*;
 import fr.rawz06.rslfrancobot.bot.handlers.std.MixedPoolButtonHandler;
 import fr.rawz06.rslfrancobot.bot.handlers.std.S8ButtonHandler;
 import fr.rawz06.rslfrancobot.bot.handlers.std.S9ButtonHandler;
+import fr.rawz06.rslfrancobot.bot.handlers.std.S10ButtonHandler;
 import fr.rawz06.rslfrancobot.bot.handlers.std.TotButtonHandler;
 import lombok.RequiredArgsConstructor;
 import net.dv8tion.jda.api.events.interaction.command.SlashCommandInteractionEvent;
@@ -45,6 +46,7 @@ public class JDAEventListener extends ListenerAdapter {
     private final RoTButtonHandler roTButtonHandler;
     private final S8ButtonHandler s8ButtonHandler;
     private final S9ButtonHandler s9ButtonHandler;
+    private final S10ButtonHandler s10ButtonHandler;
     private final AllsanityErDecoupledButtonHandler allsanityErDecoupledButtonHandler;
     private final AllsanityErButtonHandler allsanityErButtonHandler;
     private final AllsanityErNoOWButtonHandler allsanityErNoOWButtonHandler;
@@ -141,6 +143,7 @@ public class JDAEventListener extends ListenerAdapter {
                 case "seed_rot" -> roTButtonHandler.handle(interaction);
                 case "seed_s8" -> s8ButtonHandler.handle(interaction);
                 case "seed_s9" -> s9ButtonHandler.handle(interaction);
+                case "seed_s10" -> s10ButtonHandler.handle(interaction);
                 case "seed_tot" -> totButtonHandler.handle(interaction);
                 case "seed_mixed" -> mixedPoolButtonHandler.handle(interaction);
                 case "seed_allsanity_er_decoupled" -> allsanityErDecoupledButtonHandler.handle(interaction);

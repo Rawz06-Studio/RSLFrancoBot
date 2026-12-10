@@ -15,6 +15,7 @@ import java.util.stream.Collectors;
 public enum SeedModeAPI {
     SEED_S8("seed_s8", SeedMode.S8),
     SEED_S9("seed_s9", SeedMode.S9),
+    SEED_S10("seed_s10", SeedMode.S10),
     SEED_TOT("seed_tot", SeedMode.TOT),
     SEED_MIXED("seed_mixed", SeedMode.MIXED),
 

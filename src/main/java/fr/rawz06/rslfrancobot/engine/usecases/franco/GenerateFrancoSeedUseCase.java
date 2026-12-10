@@ -1,60 +1,39 @@
 package fr.rawz06.rslfrancobot.engine.usecases.franco;
 
-import fr.rawz06.rslfrancobot.engine.domain.entities.*;
-import fr.rawz06.rslfrancobot.engine.domain.ports.PresetRepository;
+import fr.rawz06.rslfrancobot.engine.domain.entities.SeedRequest;
+import fr.rawz06.rslfrancobot.engine.domain.entities.SeedResult;
+import fr.rawz06.rslfrancobot.engine.domain.entities.SettingsFile;
 import fr.rawz06.rslfrancobot.engine.domain.ports.RandomizerApi;
 import org.springframework.stereotype.Component;
 
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Use Case: Generates a seed in Franco mode.
- * Orchestrates validation, settings construction, and seed generation.
+ * Sends parameters directly to external API as query parameters.
+ * No local validation or settings transformation needed.
  */
 @Component
 public class GenerateFrancoSeedUseCase {
 
-    private final PresetRepository presetRepository;
     private final RandomizerApi randomizerApi;
-    private final ValidateSettingsUseCase validateSettingsUseCase;
-    private final BuildFinalSettingsUseCase buildFinalSettingsUseCase;
 
-    public GenerateFrancoSeedUseCase(
-            PresetRepository presetRepository,
-            RandomizerApi randomizerApi,
-            ValidateSettingsUseCase validateSettingsUseCase,
-            BuildFinalSettingsUseCase buildFinalSettingsUseCase
-    ) {
-        this.presetRepository = presetRepository;
+    public GenerateFrancoSeedUseCase(RandomizerApi randomizerApi) {
         this.randomizerApi = randomizerApi;
-        this.validateSettingsUseCase = validateSettingsUseCase;
-        this.buildFinalSettingsUseCase = buildFinalSettingsUseCase;
     }
 
+    /**
+     * Generates a Franco seed by sending settings directly to external API.
+     * Settings are passed as query parameters.
+     */
     public SeedResult execute(SeedRequest request) throws GenerationException {
-        // 1. Retrieve Franco preset
-        Preset francoPreset = presetRepository.getPreset("franco")
-                .orElseThrow(() -> new GenerationException("Franco preset not found"));
-
-        // 2. Extract selected option IDs
-        List<String> selectedOptionIds = request.userSettings() != null
-                ? List.copyOf(request.userSettings().keySet())
-                : List.of();
-
-        // 3. Validate settings
-        ValidationResult validationResult = validateSettingsUseCase.execute(francoPreset, selectedOptionIds);
-        if (!validationResult.isValid()) {
-            throw new GenerationException("Invalid settings: " + validationResult.getErrorMessage());
-        }
-
-        // 4. Build final settings
-        SettingsFile finalSettings = buildFinalSettingsUseCase.execute(francoPreset, selectedOptionIds);
-
-        // 5. Generate seed via API
         try {
-            return randomizerApi.generateSeed(request.mode(), finalSettings);
+            Map<String, Object> settings = new HashMap<>(request.userSettings());
+            SettingsFile settingsFile = new SettingsFile(settings);
+            return randomizerApi.generateSeed(request.mode(), settingsFile);
         } catch (RandomizerApi.RandomizerApiException e) {
-            throw new GenerationException("Error during seed generation", e);
+            throw new GenerationException("Error during Franco seed generation", e);
         }
     }
 
